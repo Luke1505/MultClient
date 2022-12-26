@@ -1,0 +1,7 @@
+C:\Users\slodr\source\repos\AppInstallerClient\InstallerSetup\bin\Release\cab1.cab
+C:\Users\slodr\source\repos\AppInstallerClient\InstallerSetup\bin\Release\InstallerSetup.msi
+C:\Users\slodr\source\repos\AppInstallerClient\InstallerSetup\bin\Release\InstallerSetup.wixpdb
+obj\Release\Product.wixobj
+obj\Release\InstallerSetup.wixproj.BindContentsFileListnull.txt
+obj\Release\InstallerSetup.wixproj.BindOutputsFileListnull.txt
+obj\Release\InstallerSetup.wixproj.BindBuiltOutputsFileListnull.txt

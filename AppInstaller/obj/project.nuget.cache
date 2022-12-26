@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "KV3AsBB9YN1HjUNDV5+vYegiDgeZX8RMy1UmJyCqkqh1yHlZCTg2GShI9qrDtgDjCSMM3K6OS5NseNLJ/CfufQ==",
+  "dgSpecHash": "tBE5ennFquVJFDWTLl9U6DZkNfN0gktn4QpWmfO8ePtMayZ5j0qlFROEzo7lZU7WGFbZ8uTceuzro+Pj4sNgKA==",
   "success": true,
   "projectFilePath": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\slodr\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\6.0.12\\microsoft.aspnetcore.app.runtime.win-x64.6.0.12.nupkg.sha512",
+    "C:\\Users\\slodr\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\6.0.12\\microsoft.windowsdesktop.app.runtime.win-x64.6.0.12.nupkg.sha512",
+    "C:\\Users\\slodr\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\6.0.12\\microsoft.netcore.app.runtime.win-x64.6.0.12.nupkg.sha512"
+  ],
   "logs": []
 }

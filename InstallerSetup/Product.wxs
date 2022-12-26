@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="InstallerSetup" Language="1033" Version="1.0.0.0" Manufacturer="Tetric" UpgradeCode="da6864b5-c271-4795-a8c1-ed804fe6be96">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate />
+
+		<Feature Id="ProductFeature" Title="InstallerSetup" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+		</Feature>
+		<UI>
+      <Dialog Id="InstallDirDlg" Width="370" Height="270" Title="[ProductName] Setup" ErrorDialog="yes">
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" TabSkip="no" />
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" TabSkip="no" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" TabSkip="no" />
+      </Dialog>
+    </UI>
+    <InstallUISequence>
+      <Show Dialog="InstallDirDlg" Sequence="1"/>
+    </InstallUISequence>
+    <InstallExecuteSequence>
+      <InstallFiles />
+    </InstallExecuteSequence>
+	</Product>
+  
+  <Fragment>
+     <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLDIR" Name="AppInstaller" >
+          <!-- Files and components go here -->
+        </Directory>
+      </Directory>
+    </Directory>
+  </Fragment>
+    
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="INSTALLDIR">
+			<!-- TODO: Remove the comments around this Component element and the ComponentRef below in order to add resources to this installer. -->
+			<Component Id="ProductComponent">
+				<File Source="$(var.AppInstaller.TargetPath)" />
+			</Component>
+		</ComponentGroup>
+	</Fragment>
+</Wix>

@@ -1,0 +1,3 @@
+C:\Users\slodr\source\repos\AppInstallerClient\InstallerSetup\bin\Release\cab1.cab
+C:\Users\slodr\source\repos\AppInstallerClient\InstallerSetup\bin\Release\InstallerSetup.msi
+C:\Users\slodr\source\repos\AppInstallerClient\InstallerSetup\bin\Release\InstallerSetup.wixpdb
