@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using Windows.Services.Store;
-using Windows.System;
 
 namespace Installer
 {
@@ -91,30 +89,20 @@ namespace Installer
 
         static async void InstallAppFromMicrosoftStore(string appId)
         {
-            // Get the StoreContext object
-            StoreContext context = StoreContext.GetDefault();
-
-            // Check if the app is already installed
-            bool isInstalled = await context.IsAppInstalledAsync(appId);
-
-            if (isInstalled)
+            // Create a ProcessStartInfo object to start the winget command
+            ProcessStartInfo startInfo = new ProcessStartInfo
             {
-                // The app is already installed, so do nothing
-                return;
-            }
+                FileName = "winget",
+                Arguments = $"install -e --id {appId}",
+                CreateNoWindow = true,
+                UseShellExecute = false
+            };
 
-            // Get the app's StoreProduct object
-            StoreProductResult result = await context.GetStoreProductForCurrentAppAsync();
-            StoreProduct product = result.Product;
+            // Start the winget command to install the app
+            Process process = Process.Start(startInfo);
 
-            // Install the app
-            StoreAppLicense appLicense = await product.GetAppLicenseAsync();
-            if (appLicense.IsActive)
-            {
-                await context.ReportConsumableFulfillmentAsync(appId, appLicense.Consumables[0].ConsumableId, 1);
-                await context.RequestDownloadAndInstallStorePackageUpdatesAsync(new string[] { appId });
-            }
+            // Wait for the process to finish
+            process.WaitForExit();
         }
-
     }
 }
