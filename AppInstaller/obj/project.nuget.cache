@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ZFewYgyFZXS7wEwpg5+YPPxL7j6OEDT/Mys8XfzK9x6sfBYWoj82PYWVSGJoNHKjg3hmow2MOQ+RBLBlfMerRg==",
+  "dgSpecHash": "KV3AsBB9YN1HjUNDV5+vYegiDgeZX8RMy1UmJyCqkqh1yHlZCTg2GShI9qrDtgDjCSMM3K6OS5NseNLJ/CfufQ==",
   "success": true,
-  "projectFilePath": "C:\\Users\\slodr\\source\\repos\\AppInstaller\\AppInstaller\\AppInstaller.csproj",
+  "projectFilePath": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

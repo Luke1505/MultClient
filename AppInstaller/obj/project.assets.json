@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\slodr\\source\\repos\\AppInstaller\\AppInstaller\\AppInstaller.csproj",
+      "projectUniqueName": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj",
       "projectName": "AppInstaller",
-      "projectPath": "C:\\Users\\slodr\\source\\repos\\AppInstaller\\AppInstaller\\AppInstaller.csproj",
+      "projectPath": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj",
       "packagesPath": "C:\\Users\\slodr\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\slodr\\source\\repos\\AppInstaller\\AppInstaller\\obj\\",
+      "outputPath": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
