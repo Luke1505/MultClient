@@ -1,15 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "V8l4lKrnT12DOzXFrveLBCIzGqodyEHHFXh7Ix/uIky8IEbRgZDEk3CC/JiIC0aSNqWJg0ZXmDNPQoyDeLlaSA==",
+  "dgSpecHash": "7Atq/PaRFvRqsveq+lQzAca52IGbTadtGVclu8f14BHxZzXb90e7mk/K1x3pBG8zbSIo6/M8CJyjTKSqh+mBPA==",
   "success": true,
   "projectFilePath": "/workspaces/AppInstallerClient/AppInstaller/AppInstaller.csproj",
   "expectedPackageFiles": [
-    "/home/codespace/.nuget/packages/microsoft.netcore.app.ref/6.0.11/microsoft.netcore.app.ref.6.0.11.nupkg.sha512",
-    "/home/codespace/.nuget/packages/microsoft.netcore.app.runtime.win-x64/6.0.11/microsoft.netcore.app.runtime.win-x64.6.0.11.nupkg.sha512",
-    "/home/codespace/.nuget/packages/microsoft.aspnetcore.app.ref/6.0.11/microsoft.aspnetcore.app.ref.6.0.11.nupkg.sha512",
-    "/home/codespace/.nuget/packages/microsoft.aspnetcore.app.runtime.win-x64/6.0.11/microsoft.aspnetcore.app.runtime.win-x64.6.0.11.nupkg.sha512",
-    "/home/codespace/.nuget/packages/microsoft.netcore.app.host.linux-x64/6.0.11/microsoft.netcore.app.host.linux-x64.6.0.11.nupkg.sha512",
-    "/home/codespace/.nuget/packages/microsoft.netcore.app.host.win-x64/6.0.11/microsoft.netcore.app.host.win-x64.6.0.11.nupkg.sha512"
+    "/home/vscode/.nuget/packages/microsoft.netcore.app.runtime.win-x64/6.0.12/microsoft.netcore.app.runtime.win-x64.6.0.12.nupkg.sha512",
+    "/home/vscode/.nuget/packages/microsoft.aspnetcore.app.runtime.win-x64/6.0.12/microsoft.aspnetcore.app.runtime.win-x64.6.0.12.nupkg.sha512",
+    "/home/vscode/.nuget/packages/microsoft.netcore.app.host.win-x64/6.0.12/microsoft.netcore.app.host.win-x64.6.0.12.nupkg.sha512"
   ],
   "logs": []
 }
