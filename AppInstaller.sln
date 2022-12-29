@@ -5,8 +5,8 @@ VisualStudioVersion = 17.4.33205.214
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppInstaller", "AppInstaller\AppInstaller.csproj", "{49D5053B-1129-424D-AC81-3F84D65E83D4}"
 EndProject
-Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "InstallerSetup", "InstallerSetup\InstallerSetup.wixproj", "{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}"
-EndProject
+# Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "InstallerSetup", "InstallerSetup\InstallerSetup.wixproj", "{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}"
+# EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

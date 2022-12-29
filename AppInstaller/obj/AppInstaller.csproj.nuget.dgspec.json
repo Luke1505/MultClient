@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj": {}
+    "/workspaces/AppInstallerClient/AppInstaller/AppInstaller.csproj": {}
   },
   "projects": {
-    "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj": {
+    "/workspaces/AppInstallerClient/AppInstaller/AppInstaller.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj",
+        "projectUniqueName": "/workspaces/AppInstallerClient/AppInstaller/AppInstaller.csproj",
         "projectName": "AppInstaller",
-        "projectPath": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\AppInstaller.csproj",
-        "packagesPath": "C:\\Users\\slodr\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\slodr\\source\\repos\\AppInstallerClient\\AppInstaller\\obj\\",
+        "projectPath": "/workspaces/AppInstallerClient/AppInstaller/AppInstaller.csproj",
+        "packagesPath": "/home/codespace/.nuget/packages/",
+        "outputPath": "/workspaces/AppInstallerClient/AppInstaller/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\slodr\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/home/codespace/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net6.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -56,16 +50,28 @@
           "warn": true,
           "downloadDependencies": [
             {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.11, 6.0.11]"
+            },
+            {
               "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
-              "version": "[6.0.12, 6.0.12]"
+              "version": "[6.0.11, 6.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.linux-x64",
+              "version": "[6.0.11, 6.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[6.0.11, 6.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.11, 6.0.11]"
             },
             {
               "name": "Microsoft.NETCore.App.Runtime.win-x64",
-              "version": "[6.0.12, 6.0.12]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
-              "version": "[6.0.12, 6.0.12]"
+              "version": "[6.0.11, 6.0.11]"
             }
           ],
           "frameworkReferences": {
@@ -73,7 +79,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.101\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/dotnet/7.0.100/sdk/7.0.100/RuntimeIdentifierGraph.json"
         }
       },
       "runtimes": {

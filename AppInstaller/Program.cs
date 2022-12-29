@@ -21,6 +21,7 @@ namespace Installer
                 // Install the program
                 InstallProgram(installid);
             }
+            Console.WriteLine("Press any key to exit...");
         }
 
         static async void InstallProgram(string installID)
