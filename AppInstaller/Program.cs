@@ -6,7 +6,7 @@ namespace Installer
 {
     class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             if (args.Length == 0)
             {
@@ -14,22 +14,24 @@ namespace Installer
                 return;
             }
             //check if the argument startswith install
-            if (args[0].StartsWith("install"))
+            else if (args[0].StartsWith("install"))
             {
-                string installid = args[0].Substring(7);
-
+                Console.WriteLine(args[0]);
+                string installid = args[0].Substring(8);
                 // Install the program
-                InstallProgram(installid);
+                await InstallProgram(installid);
             }
-            Console.WriteLine("Press any key to exit...");
         }
 
-        static async void InstallProgram(string installID)
+        static async Task InstallProgram(string installID)
         {
             //HERE GOES THE CODE TO GET THE PROGRAMS FROM THE DATABASE
 
             // Create a dictionary of programs, mapping names to file paths or app IDs and types
-            Dictionary<string, (string FilePath, string Type)> programs = new Dictionary<string, (string, string)>
+            Dictionary<string, (string FilePath, string Type)> programs = new Dictionary<
+                string,
+                (string, string)
+            >
             {
                 { "Program 1", ("C:\\path\\to\\program1.msi", "msi") },
                 { "Program 2", ("C:\\path\\to\\program2.exe", "exe") },
@@ -40,34 +42,45 @@ namespace Installer
                 { "Program 7", ("app ID or package family name", "appx") },
                 { "Program 8", ("app ID or package family name", "appx") }
             };
-
-            // Get the file path or app ID and type of the program
-            (string filePath, string type) = programs[installID];
-
-            // Check the type of the program
-            switch (type)
+            //Check if the filepath and type are gettable
+            if (programs.TryGetValue(installID, out (string FilePath, string Type) value))
             {
-                // Install an MSI file
-                case "msi":
-                    InstallMSI(filePath);
-                    break;
+                // Get the file path or app ID and type of the program
+                string filePath = programs[installID].FilePath;
+                string type = programs[installID].Type;
+                // Check the type of the program
+                switch (type)
+                {
+                    // Install an MSI file
+                    case "msi":
+                        InstallMSI(filePath);
+                        return;
 
-                // Install an EXE file
-                case "exe":
-                    InstallEXE(filePath);
-                    break;
+                    // Install an EXE file
+                    case "exe":
+                        InstallEXE(filePath);
+                        return;
 
-                // Install an app from the Microsoft Store
-                case "appx":
-                    InstallAppFromMicrosoftStore(filePath);
-                    break;
+                    // Install an app from the Microsoft Store
+                    case "appx":
+                        InstallAppFromMicrosoftStore(filePath);
+                        return;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Key not found");
+                return;
             }
         }
 
         static void InstallMSI(string filePath)
         {
             // Create a ProcessStartInfo with the "msiexec" command and the necessary arguments to install the MSI silently in the background
-            ProcessStartInfo startInfo = new ProcessStartInfo("msiexec", $"/i \"{filePath}\" /qn /norestart /passive");
+            ProcessStartInfo startInfo = new ProcessStartInfo(
+                "msiexec",
+                $"/i \"{filePath}\" /qn /norestart /passive"
+            );
 
             // Set the UseShellExecute property to false to run the process in a new window
             startInfo.UseShellExecute = false;
@@ -88,7 +101,7 @@ namespace Installer
             Process.Start(startInfo);
         }
 
-        static async void InstallAppFromMicrosoftStore(string appId)
+        static void InstallAppFromMicrosoftStore(string appId)
         {
             // Create a ProcessStartInfo object to start the winget command
             ProcessStartInfo startInfo = new ProcessStartInfo
