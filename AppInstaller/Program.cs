@@ -36,7 +36,7 @@ namespace Installer
 
         // TODO : Split it into Classes
 
-        static async Task InstallProgram(string installID)
+        static Task InstallProgram(string installID)
         {
             Dictionary<string, (string FilePath, string Type)> programs = CheckProgram();
             // Check if the filepath and type are gettable
@@ -51,24 +51,26 @@ namespace Installer
                     // Install an MSI file
                     case "msi":
                         InstallMSI(filePath);
-                        return;
+                        return Task.CompletedTask;
 
                     // Install an EXE file
                     case "exe":
                         InstallEXE(filePath);
-                        return;
+                        return Task.CompletedTask;
 
                     // Install an app from the Microsoft Store
                     case "appx":
                         InstallAppFromMicrosoftStore(filePath);
-                        return;
+                        return Task.CompletedTask;
                 }
             }
             else
             {
                 Console.WriteLine("Key not found");
-                return;
+                return Task.CompletedTask;
             }
+
+            return Task.CompletedTask;
         }
 
         static void InstallMSI(string filePath)
@@ -110,10 +112,12 @@ namespace Installer
             };
 
             // Start the winget command to install the app
-            Process process = Process.Start(startInfo);
-
-            // Wait for the process to finish
-            process.WaitForExit();
+            Process? process = Process.Start(startInfo);
+            if (process != null)
+            {
+                // Wait for the process to finish
+                process.WaitForExit();
+            }
         }
 
         static Dictionary<string, (string FilePath, string Type)> CheckProgram()
