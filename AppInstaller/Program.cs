@@ -15,11 +15,23 @@ namespace Installer
             }
             //check if the argument startswith install
             else if (args[0].StartsWith("install"))
-            {
-                Console.WriteLine(args[0]);
+            {   
+                //get the installid from the argument
                 string installid = args[0].Substring(8);
                 // Install the program
                 await InstallProgram(installid);
+            }
+            else if (args[0].StartsWith("uninstall"))
+            {
+                //TODO: Uninstall the program
+            }
+            else if (args[0].StartsWith("update"))
+            {
+                //TODO: Update the program
+            }
+            else if (args[0].StartsWith("check"))
+            {
+                //TODO: Check which programs are installed
             }
         }
 

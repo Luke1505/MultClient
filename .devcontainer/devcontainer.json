@@ -8,7 +8,8 @@
 		"vscode": {
 			"extensions": [
 				"csharpier.csharpier-vscode",
-				"ms-dotnettools.csharp"
+				"ms-dotnettools.csharp",
+				"TzachOvadia.todo-list"
 			]
 		}
 	}
