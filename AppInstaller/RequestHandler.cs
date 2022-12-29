@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace AppInstaller
 {
     partial class Program
@@ -6,7 +8,9 @@ namespace AppInstaller
         {
             public RequestHandler() { }
 
-            public static async Task<Dictionary<string, (string FilePath, string Type)>> SendRequestAsync(string RequestType)
+            public static async Task<
+                Dictionary<string, (string FilePath, string Type)>
+            > SendRequestAsync(string RequestType)
             {
                 // Create a new HttpClient object and set the base address
                 HttpClient client = new HttpClient();
@@ -15,7 +19,6 @@ namespace AppInstaller
                 switch (RequestType)
                 {
                     case "programs":
-                        //TODO: get Programs
                         response = await client.GetAsync("/programs");
                         break;
                     case "":
@@ -30,9 +33,23 @@ namespace AppInstaller
                     // Read the content of the response as a string
                     string content = await response.Content.ReadAsStringAsync();
                     Console.WriteLine(content);
-                    //TODO: Convert into Dictionary
-                    //FIXME Convert into Dictionary
-                    return content;
+                    if (RequestType == "programs")
+                    {
+                        Dictionary<string, (string, string)>? dictionary =
+                            JsonSerializer.Deserialize<Dictionary<string, (string, string)>>(
+                                content
+                            );
+                        if (dictionary != null)
+                            return dictionary;
+                        else
+                        {
+                            return new Dictionary<string, (string, string)> { };
+                        }
+                    }
+                    else
+                    {
+                        return new Dictionary<string, (string, string)> { };
+                    }
                 }
                 else
                 {
