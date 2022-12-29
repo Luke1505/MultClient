@@ -34,10 +34,12 @@ namespace Installer
             }
         }
 
+        // TODO : Split it into Classes
+
         static async Task InstallProgram(string installID)
         {
             Dictionary<string, (string FilePath, string Type)> programs = CheckProgram();
-            //Check if the filepath and type are gettable
+            // Check if the filepath and type are gettable
             if (programs.TryGetValue(installID, out (string FilePath, string Type) value))
             {
                 // Get the file path or app ID and type of the program
@@ -115,7 +117,7 @@ namespace Installer
         }
 
         static Dictionary<string, (string FilePath, string Type)> CheckProgram()
-        {   
+        {
             //HERE Goes the SendRequest(programs) function and after that convert it into a Dictionary
             return new Dictionary<string, (string, string)>
             {
@@ -136,7 +138,7 @@ namespace Installer
             HttpClient client = new HttpClient();
             client.BaseAddress = new Uri("https://www.example.com");
             HttpResponseMessage response = await client.GetAsync("/");
-            switch(RequestType)
+            switch (RequestType)
             {
                 case "programs":
                     //TODO: get Programs
