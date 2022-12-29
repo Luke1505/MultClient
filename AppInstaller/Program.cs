@@ -13,10 +13,9 @@ namespace Installer
                 // No arguments were passed, so do nothing
                 return;
             }
-            //check if the argument startswith install
             else if (args[0].StartsWith("install"))
-            {   
-                //get the installid from the argument
+            {
+                // Get the installid from the argument
                 string installid = args[0].Substring(8);
                 // Install the program
                 await InstallProgram(installid);
@@ -37,23 +36,7 @@ namespace Installer
 
         static async Task InstallProgram(string installID)
         {
-            //HERE GOES THE CODE TO GET THE PROGRAMS FROM THE DATABASE
-
-            // Create a dictionary of programs, mapping names to file paths or app IDs and types
-            Dictionary<string, (string FilePath, string Type)> programs = new Dictionary<
-                string,
-                (string, string)
-            >
-            {
-                { "Program 1", ("C:\\path\\to\\program1.msi", "msi") },
-                { "Program 2", ("C:\\path\\to\\program2.exe", "exe") },
-                { "Program 3", ("C:\\path\\to\\program3.msi", "msi") },
-                { "Program 4", ("C:\\path\\to\\program4.exe", "exe") },
-                { "Program 5", ("app ID or package family name", "appx") },
-                { "Program 6", ("app ID or package family name", "appx") },
-                { "Program 7", ("app ID or package family name", "appx") },
-                { "Program 8", ("app ID or package family name", "appx") }
-            };
+            Dictionary<string, (string FilePath, string Type)> programs = CheckProgram();
             //Check if the filepath and type are gettable
             if (programs.TryGetValue(installID, out (string FilePath, string Type) value))
             {
@@ -129,6 +112,55 @@ namespace Installer
 
             // Wait for the process to finish
             process.WaitForExit();
+        }
+
+        static Dictionary<string, (string FilePath, string Type)> CheckProgram()
+        {   
+            //HERE Goes the SendRequest(programs) function and after that convert it into a Dictionary
+            return new Dictionary<string, (string, string)>
+            {
+                { "Program 1", ("C:\\path\\to\\program1.msi", "msi") },
+                { "Program 2", ("C:\\path\\to\\program2.exe", "exe") },
+                { "Program 3", ("C:\\path\\to\\program3.msi", "msi") },
+                { "Program 4", ("C:\\path\\to\\program4.exe", "exe") },
+                { "Program 5", ("app ID or package family name", "appx") },
+                { "Program 6", ("app ID or package family name", "appx") },
+                { "Program 7", ("app ID or package family name", "appx") },
+                { "Program 8", ("app ID or package family name", "appx") }
+            };
+        }
+
+        static async Task<string> SendRequest(string RequestType)
+        {
+            // Create a new HttpClient object and set the base address
+            HttpClient client = new HttpClient();
+            client.BaseAddress = new Uri("https://www.example.com");
+            HttpResponseMessage response = await client.GetAsync("/");
+            switch(RequestType)
+            {
+                case "programs":
+                    //TODO: get Programs
+                    response = await client.GetAsync("/programs");
+                    break;
+                case "":
+                    //TODO: everthing else
+                    break;
+            }
+            // Send a GET request to the URL and store the response
+
+            // Check if the response was successful
+            if (response.IsSuccessStatusCode)
+            {
+                // Read the content of the response as a string
+                string content = await response.Content.ReadAsStringAsync();
+                Console.WriteLine(content);
+                return content;
+            }
+            else
+            {
+                Console.WriteLine("Failed to retrieve content");
+                return "";
+            }
         }
     }
 }
