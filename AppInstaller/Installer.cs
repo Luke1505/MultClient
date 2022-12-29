@@ -11,7 +11,8 @@ namespace AppInstaller
             public Installer(string InstallerID) { }
 
             public static Task InstallProgram(string installID)
-            {
+            {   
+                //FIXME RequestHandler.SendRequestAsync("programs");
                 Dictionary<string, (string FilePath, string Type)> programs = RequestHandler.SendRequestAsync("programs");
                 
                 // Check if the filepath and type are gettable

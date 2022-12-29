@@ -31,6 +31,7 @@ namespace AppInstaller
                     string content = await response.Content.ReadAsStringAsync();
                     Console.WriteLine(content);
                     //TODO: Convert into Dictionary
+                    //FIXME Convert into Dictionary
                     return content;
                 }
                 else
