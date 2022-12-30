@@ -4,7 +4,6 @@ using System.IO;
 
 namespace AppInstaller
 {
-
     partial class Program
     {
         static async Task Main(string[] args)
