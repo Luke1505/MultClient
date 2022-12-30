@@ -9,7 +9,9 @@
 			"extensions": [
 				"csharpier.csharpier-vscode",
 				"ms-dotnettools.csharp",
-				"TzachOvadia.todo-list"
+				"TzachOvadia.todo-list",
+				"oderwat.indent-rainbow",
+				"SmallBlueDevelopment.discord-theme"
 			]
 		}
 	}
