@@ -27,7 +27,7 @@
             "WARNING17": "*********************************************************************************",
             "preLaunchTask": "build",
             "program": "${workspaceFolder}/AppInstaller/bin/Debug/net6.0/AppInstaller.dll",
-            "args": ["install/Program 5"],
+            "args": ["api"],
             "cwd": "${workspaceFolder}",
             "console": "internalConsole",
             "stopAtEntry": false

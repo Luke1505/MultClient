@@ -17,8 +17,10 @@ namespace AppInstaller
             {
                 // Get the installid from the argument
                 string installid = args[0].Substring(8);
+                // Convert the installid to an int
+                int installID = int.Parse(installid);
                 // Install the program
-                await Installer.InstallProgram(installid);
+                await Installer.InstallProgram(installID);
             }
             else if (args[0].StartsWith("uninstall"))
             {
@@ -31,6 +33,10 @@ namespace AppInstaller
             else if (args[0].StartsWith("check"))
             {
                 //TODO: Check which programs are installed
+            }
+            else if (args[0].StartsWith("api"))
+            {
+                Console.WriteLine(RequestHandler.SendRequestAsync("apps").Result);
             }
         }
     }

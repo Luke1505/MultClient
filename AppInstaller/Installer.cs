@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
 
 namespace AppInstaller
 {
@@ -8,37 +9,41 @@ namespace AppInstaller
     {
         public class Installer
         {
-            public Installer(string InstallerID) { }
+            public Installer() { }
 
-            public static Task InstallProgram(string installID)
+            public static Task InstallProgram(int installID)
             {
                 //FIXME RequestHandler.SendRequestAsync("programs");
-                Dictionary<string, (string FilePath, string Type)> programs = RequestHandler
-                    .SendRequestAsync("programs")
-                    .Result;
+                Dictionary<int, (string name, string Type, string download)> programs =
+                    RequestHandler.SendRequestAsync("apps").Result;
 
                 // Check if the filepath and type are gettable
-                if (programs.TryGetValue(installID, out (string FilePath, string Type) value))
+                if (
+                    programs.TryGetValue(
+                        installID,
+                        out (string name, string Type, string download) value
+                    )
+                )
                 {
                     // Get the file path or app ID and type of the program
-                    string filePath = programs[installID].FilePath;
+                    string download = programs[installID].download;
                     string type = programs[installID].Type;
                     // Check the type of the program
                     switch (type)
                     {
                         // Install an MSI file
                         case "msi":
-                            InstallMSI(filePath);
+                            DownloadMSI(download);
                             return Task.CompletedTask;
 
                         // Install an EXE file
                         case "exe":
-                            InstallEXE(filePath);
+                            DownloadEXE(download);
                             return Task.CompletedTask;
 
                         // Install an app from the Microsoft Store
                         case "appx":
-                            InstallAppFromMicrosoftStore(filePath);
+                            InstallAppFromMicrosoftStore(download);
                             return Task.CompletedTask;
                     }
                 }
@@ -49,6 +54,33 @@ namespace AppInstaller
                 }
 
                 return Task.CompletedTask;
+            }
+
+            static async void DownloadMSI(string url)
+            {
+                string filePath = "C:\\Downloads\\";
+                // Create an HttpClient object to download the file
+                using HttpClient client = new HttpClient();
+
+                // Download the file
+                HttpResponseMessage response = await client.GetAsync(url);
+                Stream stream = await response.Content.ReadAsStreamAsync();
+                //get the file name from the url
+                string fileName = Path.GetFileName(url);
+                //get the file path
+                string filepath = Path.Combine(filePath, fileName);
+                // Save the file to disk
+                using FileStream fileStream = new FileStream(
+                    filepath,
+                    FileMode.Create,
+                    FileAccess.Write,
+                    FileShare.None,
+                    4096,
+                    true
+                );
+                await stream.CopyToAsync(fileStream);
+                //install the msi file
+                InstallMSI(filepath);
             }
 
             static void InstallMSI(string filePath)
@@ -64,6 +96,33 @@ namespace AppInstaller
 
                 // Start the process and do not wait for it to finish
                 Process.Start(startInfo);
+            }
+
+            static async void DownloadEXE(string url)
+            {
+                string filePath = "C:\\Downloads\\";
+                // Create an HttpClient object to download the file
+                using HttpClient client = new HttpClient();
+
+                // Download the file
+                HttpResponseMessage response = await client.GetAsync(url);
+                Stream stream = await response.Content.ReadAsStreamAsync();
+                //get the file name from the url
+                string fileName = Path.GetFileName(url);
+                //get the file path
+                string filepath = Path.Combine(filePath, fileName);
+                // Save the file to disk
+                using FileStream fileStream = new FileStream(
+                    filepath,
+                    FileMode.Create,
+                    FileAccess.Write,
+                    FileShare.None,
+                    4096,
+                    true
+                );
+                await stream.CopyToAsync(fileStream);
+                //install the msi file
+                InstallEXE(filepath);
             }
 
             static void InstallEXE(string filePath)
