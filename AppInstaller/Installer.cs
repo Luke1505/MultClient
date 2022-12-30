@@ -5,15 +5,12 @@ using System.Net;
 
 namespace AppInstaller
 {
-    partial class Program
-    {
         public class Installer
         {
             public Installer() { }
 
             public static Task InstallProgram(int installID)
             {
-                //FIXME RequestHandler.SendRequestAsync("programs");
                 Dictionary<int, (string name, string Type, string download)> programs =
                     RequestHandler.SendRequestAsync("apps").Result;
 
@@ -158,4 +155,3 @@ namespace AppInstaller
             }
         }
     }
-}
