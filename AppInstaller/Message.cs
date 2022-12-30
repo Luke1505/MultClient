@@ -11,6 +11,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Something went wrong")
                     .AddText("Please try again later")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -19,6 +20,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Installed successfully")
                     .AddText("Your app has been installed successfully")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -27,6 +29,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Uninstalled successfully")
                     .AddText("Your app has been uninstalled successfully")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -35,6 +38,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Updated successfully")
                     .AddText("Your app has been updated successfully")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -43,6 +47,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Installing started")
                     .AddText("Your app started installing")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -51,6 +56,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Uninstalling started")
                     .AddText("Your app started uninstalling")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -59,6 +65,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Updating started")
                     .AddText("Your app started updating")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -67,6 +74,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("Error")
                     .AddText("Something went wrong")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
@@ -75,6 +83,7 @@ namespace AppInstaller
                 var builder = new ToastContentBuilder()
                     .AddText("")
                     .AddText("")
+                    .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
             }
