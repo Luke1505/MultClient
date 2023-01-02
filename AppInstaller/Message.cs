@@ -4,7 +4,7 @@ namespace AppInstaller
 {
     public class Message
     {
-        public Message(string message)
+        public Message(string message , string programname)
         {
             if (message == null)
             {
@@ -19,7 +19,7 @@ namespace AppInstaller
             {
                 var builder = new ToastContentBuilder()
                     .AddText("Installed successfully")
-                    .AddText("Your app has been installed successfully")
+                    .AddText($"{programname} has been installed successfully")
                     .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
@@ -28,7 +28,7 @@ namespace AppInstaller
             {
                 var builder = new ToastContentBuilder()
                     .AddText("Uninstalled successfully")
-                    .AddText("Your app has been uninstalled successfully")
+                    .AddText($"{programname} has been uninstalled successfully")
                     .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));
@@ -37,7 +37,7 @@ namespace AppInstaller
             {
                 var builder = new ToastContentBuilder()
                     .AddText("Updated successfully")
-                    .AddText("Your app has been updated successfully")
+                    .AddText($"{programname} has been updated successfully")
                     .SetToastDuration(ToastDuration.Short)
                     .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
                     .AddAppLogoOverride(new Uri("Logo.png"));

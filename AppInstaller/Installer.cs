@@ -92,8 +92,14 @@ namespace AppInstaller
             // Set the UseShellExecute property to false to run the process in a new window
             startInfo.UseShellExecute = false;
 
-            // Start the process and do not wait for it to finish
-            Process.Start(startInfo);
+            // Start the process and and wait for it to finish
+            Process? process = Process.Start(startInfo);
+            if (process != null)
+            {
+                // Wait for the process to finish
+                process.WaitForExit();
+                return;
+            }
         }
 
         static async void DownloadEXE(string url)
@@ -131,8 +137,14 @@ namespace AppInstaller
             // Set the UseShellExecute property to false to run the process in a new window
             startInfo.UseShellExecute = false;
 
-            // Start the process and do not wait for it to finish
-            Process.Start(startInfo);
+            // Start the process and wait for it to finish
+            Process? process = Process.Start(startInfo);
+            if (process != null)
+            {
+                // Wait for the process to finish
+                process.WaitForExit();
+                return;
+            }
         }
 
         static void InstallAppFromMicrosoftStore(string appId)
@@ -152,6 +164,7 @@ namespace AppInstaller
             {
                 // Wait for the process to finish
                 process.WaitForExit();
+                return;
             }
         }
     }
