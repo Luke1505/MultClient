@@ -5,7 +5,7 @@ namespace AppInstaller
     public class RequestHandler
     {
         public static async Task<Dictionary<int, (string Name, string Type, string Link)>> SendRequestAsync(
-            string RequestType , string RequestID = null
+            string RequestType , string? RequestID = null
         )
         {
             // Create a new HttpClient object and set the base address
