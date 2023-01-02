@@ -4,8 +4,8 @@ namespace AppInstaller
 {
     public class RequestHandler
     {
-        public static async Task<Dictionary<int, (string, string, string)>> SendRequestAsync(
-            string RequestType
+        public static async Task<Dictionary<int, (string Name, string Type, string Link)>> SendRequestAsync(
+            string RequestType , string RequestID = null
         )
         {
             // Create a new HttpClient object and set the base address
@@ -15,6 +15,10 @@ namespace AppInstaller
             if (RequestType == "apps")
             {
                 getstring = "apps";
+            }
+            else if (RequestType == "apps/id")
+            {
+                getstring = "apps/" + RequestID;
             }
             else
             {
@@ -34,8 +38,8 @@ namespace AppInstaller
                 JsonElement root = doc.RootElement;
                 // Get the value of the "apps" element
                 JsonElement apps = root.GetProperty("apps");
-                Dictionary<int, (string, string, string)> dict =
-                    new Dictionary<int, (string, string, string)>();
+                Dictionary<int, (string Name, string Type, string Link)> dict =
+                    new Dictionary<int, (string Name, string Type, string Link)>();
 
                 // Add the contents of the "apps" element back to the root element
                 foreach (JsonElement app in apps.EnumerateArray())
@@ -59,7 +63,7 @@ namespace AppInstaller
             else
             {
                 Console.WriteLine("Failed to retrieve content");
-                return new Dictionary<int, (string, string, string)>();
+                return new Dictionary<int, (string Name, string Type, string Link)>();
             }
         }
     }

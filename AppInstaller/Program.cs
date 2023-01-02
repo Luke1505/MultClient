@@ -11,7 +11,7 @@ namespace AppInstaller
             if (args.Length == 0)
             {
                 // No arguments were passed, so do nothing
-                return;
+                Environment.Exit(0);
             }
             else if (args[0].StartsWith("install"))
             {
@@ -20,7 +20,20 @@ namespace AppInstaller
                 // Convert the installid to an int
                 int installID = int.Parse(installid);
                 // Install the program
-                await Installer.InstallProgram(installID);
+                Task program = Installer.InstallProgram(installID);
+                // Wait for the program to finish installing
+                await program;
+                if (program.IsCompleted)
+                {   
+                    //Get the name of the program
+                    Dictionary<int, (string Name, string Type, string Link)> data = RequestHandler.SendRequestAsync("apps/id" + installID).Result;
+                    //Get the name of the program
+                    string name = data[installID].Name;
+                    //Show a Message
+                    new Message("installed", name);
+                    //Close this program when the installation is done
+                    Environment.Exit(0);
+                }
             }
             else if (args[0].StartsWith("uninstall"))
             {
@@ -37,6 +50,20 @@ namespace AppInstaller
             else if (args[0].StartsWith("api"))
             {
                 Console.WriteLine(RequestHandler.SendRequestAsync("apps").Result);
+            }
+            else if (args[0].StartsWith("multiinstall"))
+            {
+                // Get the installid from the argument
+                string installids = args[0].Substring(13);
+                // Convert ids to a list
+                List<int> installIDs = installids.Split(',').Select(int.Parse).ToList();
+                // Install the programs
+                foreach (int i in installIDs)
+                {
+                    await Installer.InstallProgram(i);
+                }
+                //Close this program when the installation is done
+                Environment.Exit(0);
             }
         }
     }
