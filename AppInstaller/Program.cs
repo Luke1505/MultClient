@@ -8,6 +8,7 @@ namespace AppInstaller
     {
         static async Task Main(string[] args)
         {
+            //Check if the program was started with arguments
             if (args.Length == 0)
             {
                 // No arguments were passed, so do nothing
@@ -24,9 +25,11 @@ namespace AppInstaller
                 // Wait for the program to finish installing
                 await program;
                 if (program.IsCompleted)
-                {   
+                {
                     //Get the name of the program
-                    Dictionary<int, (string Name, string Type, string Link)> data = RequestHandler.SendRequestAsync("apps/id" + installID).Result;
+                    Dictionary<int, (string Name, string Type, string Link)> data = RequestHandler
+                        .SendRequestAsync("apps/id" + installID)
+                        .Result;
                     //Get the name of the program
                     string name = data[installID].Name;
                     //Show a Message

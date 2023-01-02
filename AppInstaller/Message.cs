@@ -4,7 +4,7 @@ namespace AppInstaller
 {
     public class Message
     {
-        public Message(string message , string programname)
+        public Message(string message, string programname)
         {
             if (message == null)
             {
