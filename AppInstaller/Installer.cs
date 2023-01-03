@@ -12,7 +12,7 @@ namespace AppInstaller
         public static Task InstallProgram(int installID)
         {
             Dictionary<int, (string name, string Type, string download)> programs = RequestHandler
-                .SendRequestAsync("apps")
+                .SendRequestAsync("apps/id" + installID)
                 .Result;
 
             // Check if the filepath and type are gettable
@@ -42,6 +42,11 @@ namespace AppInstaller
                     // Install an app from the Microsoft Store
                     case "appx":
                         InstallAppFromMicrosoftStore(download);
+                        return Task.CompletedTask;
+
+                    // Install an app with winget
+                    case "winget":
+                        InstallWinget(download);
                         return Task.CompletedTask;
                 }
             }
@@ -154,6 +159,27 @@ namespace AppInstaller
             {
                 FileName = "winget",
                 Arguments = $"install -e --id {appId}",
+                CreateNoWindow = true,
+                UseShellExecute = false
+            };
+
+            // Start the winget command to install the app
+            Process? process = Process.Start(startInfo);
+            if (process != null)
+            {
+                // Wait for the process to finish
+                process.WaitForExit();
+                return;
+            }
+        }
+
+        static void InstallWinget(string id)
+        {
+            // Create a ProcessStartInfo object to start the winget command
+            ProcessStartInfo startInfo = new ProcessStartInfo
+            {
+                FileName = "winget",
+                Arguments = $"install " + id,
                 CreateNoWindow = true,
                 UseShellExecute = false
             };
