@@ -1,91 +1,139 @@
 using Microsoft.Toolkit.Uwp.Notifications;
+using Windows.UI.Notifications;
 
 namespace AppInstaller
 {
     public class Message
     {
+        private ToastContent? content;
+
         public Message(string message, string programname)
         {
             if (message == null)
             {
-                var builder = new ToastContentBuilder()
-                    .AddText("Something went wrong")
-                    .AddText("Please try again later")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
-            }
-            else if (message == "installed")
-            {
-                var builder = new ToastContentBuilder()
-                    .AddText("Installed successfully")
-                    .AddText($"{programname} has been installed successfully")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
-            }
-            else if (message == "uninstalled")
-            {
-                var builder = new ToastContentBuilder()
-                    .AddText("Uninstalled successfully")
-                    .AddText($"{programname} has been uninstalled successfully")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
-            }
-            else if (message == "updated")
-            {
-                var builder = new ToastContentBuilder()
-                    .AddText("Updated successfully")
-                    .AddText($"{programname} has been updated successfully")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
+                ToastContent content = new ToastContent()
+                {
+                    Visual = new ToastVisual()
+                    {
+                        BindingGeneric = new ToastBindingGeneric()
+                        {
+                            Children =
+                            {
+                                new AdaptiveText() { Text = "Something Happened" },
+                                new AdaptiveText() { Text = "Please Contact the Program Support!" },
+                                new AdaptiveProgressBar() { Value = 1 }
+                            }
+                        }
+                    }
+                };
+                this.content = content;
             }
             else if (message == "installing")
             {
-                var builder = new ToastContentBuilder()
-                    .AddText("Installing started")
-                    .AddText("Your app started installing")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
+                ToastContent content = new ToastContent()
+                {
+                    Visual = new ToastVisual()
+                    {
+                        BindingGeneric = new ToastBindingGeneric()
+                        {
+                            Children =
+                            {
+                                new AdaptiveText() { Text = "Installing Program" },
+                                new AdaptiveText() { Text = $"Installing {programname}" },
+                                new AdaptiveProgressBar() { Value = 1 }
+                            }
+                        }
+                    }
+                };
+                this.content = content;
             }
             else if (message == "uninstalling")
             {
-                var builder = new ToastContentBuilder()
-                    .AddText("Uninstalling started")
-                    .AddText("Your app started uninstalling")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
+                ToastContent content = new ToastContent()
+                {
+                    Visual = new ToastVisual()
+                    {
+                        BindingGeneric = new ToastBindingGeneric()
+                        {
+                            Children =
+                            {
+                                new AdaptiveText() { Text = "Uninstalling Program" },
+                                new AdaptiveText() { Text = $"Uninstalling {programname}" },
+                                new AdaptiveProgressBar() { Value = 1 }
+                            }
+                        }
+                    }
+                };
+                this.content = content;
             }
             else if (message == "updating")
             {
-                var builder = new ToastContentBuilder()
-                    .AddText("Updating started")
-                    .AddText("Your app started updating")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
+                ToastContent content = new ToastContent()
+                {
+                    Visual = new ToastVisual()
+                    {
+                        BindingGeneric = new ToastBindingGeneric()
+                        {
+                            Children =
+                            {
+                                new AdaptiveText() { Text = "Updating Program" },
+                                new AdaptiveText() { Text = $"Updating {programname}" },
+                                new AdaptiveProgressBar() { Value = 1 }
+                            }
+                        }
+                    }
+                };
+                this.content = content;
             }
             else if (message == "error")
             {
-                var builder = new ToastContentBuilder()
-                    .AddText("Error")
-                    .AddText("Something went wrong")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
+                ToastContent content = new ToastContent()
+                {
+                    Visual = new ToastVisual()
+                    {
+                        BindingGeneric = new ToastBindingGeneric()
+                        {
+                            Children =
+                            {
+                                new AdaptiveText() { Text = "Error" },
+                                new AdaptiveText()
+                                {
+                                    Text = $"Error while tying to install {programname}"
+                                },
+                                new AdaptiveProgressBar() { Value = 1 }
+                            }
+                        }
+                    }
+                };
+                this.content = content;
             }
             else
             {
-                var builder = new ToastContentBuilder()
-                    .AddText("")
-                    .AddText("")
-                    .SetToastDuration(ToastDuration.Short)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Default"))
-                    .AddAppLogoOverride(new Uri("Logo.png"));
+                ToastContent content = new ToastContent()
+                {
+                    Visual = new ToastVisual()
+                    {
+                        BindingGeneric = new ToastBindingGeneric()
+                        {
+                            Children =
+                            {
+                                new AdaptiveText() { Text = "" },
+                                new AdaptiveText() { Text = $"" }
+                            }
+                        }
+                    }
+                };
+                this.content = content;
+            }
+        }
+
+        public void Send()
+        {
+            if (content != null)
+            {
+                ToastNotificationManager
+                    .CreateToastNotifier()
+                    .Show(new ToastNotification(content.GetXml()));
             }
         }
     }

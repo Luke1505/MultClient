@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
+    <!-- <PackageReference Include="Windows.UI.Notifications" /> -->
   </ItemGroup>
 
 </Project>
