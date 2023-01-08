@@ -1,0 +1,7 @@
+G:\Coding\MultClient\AppInstaller\obj\Release\net7.0-windows\AppInstaller.csproj.AssemblyReference.cache
+G:\Coding\MultClient\AppInstaller\obj\Release\net7.0-windows\AppInstaller.csproj.SuggestedBindingRedirects.cache
+G:\Coding\MultClient\AppInstaller\obj\Release\net7.0-windows\MultClient.dll.config
+G:\Coding\MultClient\AppInstaller\obj\Release\net7.0-windows\AppInstaller.GeneratedMSBuildEditorConfig.editorconfig
+G:\Coding\MultClient\AppInstaller\obj\Release\net7.0-windows\AppInstaller.AssemblyInfoInputs.cache
+G:\Coding\MultClient\AppInstaller\obj\Release\net7.0-windows\AppInstaller.AssemblyInfo.cs
+G:\Coding\MultClient\AppInstaller\obj\Release\net7.0-windows\AppInstaller.csproj.CoreCompileInputs.cache

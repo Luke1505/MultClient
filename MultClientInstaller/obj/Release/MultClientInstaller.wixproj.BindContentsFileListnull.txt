@@ -1,0 +1,4 @@
+..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.deps.json
+..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.dll
+..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.exe
+..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.runtimeconfig.json

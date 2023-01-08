@@ -5,8 +5,8 @@ VisualStudioVersion = 17.4.33205.214
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppInstaller", "AppInstaller\AppInstaller.csproj", "{49D5053B-1129-424D-AC81-3F84D65E83D4}"
 EndProject
-# Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "InstallerSetup", "InstallerSetup\InstallerSetup.wixproj", "{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}"
-# EndProject
+Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "MultClientInstaller", "MultClientInstaller\MultClientInstaller.wixproj", "{E4379EC1-A073-412D-856C-42212D5AD3E0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,14 +23,14 @@ Global
 		{49D5053B-1129-424D-AC81-3F84D65E83D4}.Release|Any CPU.Build.0 = Release|Any CPU
 		{49D5053B-1129-424D-AC81-3F84D65E83D4}.Release|x86.ActiveCfg = Release|Any CPU
 		{49D5053B-1129-424D-AC81-3F84D65E83D4}.Release|x86.Build.0 = Release|Any CPU
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Debug|Any CPU.ActiveCfg = Debug|x86
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Debug|Any CPU.Build.0 = Debug|x86
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Debug|x86.ActiveCfg = Debug|x86
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Debug|x86.Build.0 = Debug|x86
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Release|Any CPU.ActiveCfg = Release|x86
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Release|Any CPU.Build.0 = Release|x86
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Release|x86.ActiveCfg = Release|x86
-		{B5E3C5CB-D992-4B92-8EE2-CC7982D1F433}.Release|x86.Build.0 = Release|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Debug|Any CPU.Build.0 = Debug|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Debug|x86.ActiveCfg = Debug|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Debug|x86.Build.0 = Debug|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Release|Any CPU.ActiveCfg = Release|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Release|Any CPU.Build.0 = Release|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Release|x86.ActiveCfg = Release|x86
+		{E4379EC1-A073-412D-856C-42212D5AD3E0}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Version="1.0.0.0"
+           Language="1033"
+           Name="MultClient"
+           Manufacturer="Tetric">
+    <Package InstallerVersion="300" Compressed="yes"/>
+    <Media Id="1" Cabinet="myapplication.cab" EmbedCab="yes" />
+
+    <!-- The following three sections are from the How To: Add a File to Your Installer topic-->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="MultClient" Name="MultClient"/>
+      </Directory>
+      <Component Id="ProductComponent">
+        <RegistryKey Root="HKCR"
+              Key="mult"
+              Action="createAndRemoveOnUninstall">
+          <RegistryValue Type="string" Name="URL Protocol" Value=""/>
+          <RegistryValue Type="string" Value="URL:mult"/>
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="MultClient.exe" />
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;C:\Program Files (x86)\MultClient\MultClient.exe&quot; &quot;%1&quot;" />
+          </RegistryKey>
+        </RegistryKey>
+      </Component>
+    </Directory>
+
+    <DirectoryRef Id="MultClient">
+      <Component Id="MultClient.exe">
+        <File Id="MultClient.exe" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.exe" KeyPath="yes" Checksum="yes"/>
+      </Component>
+      <Component Id="MultClient.dll">
+        <File Id="MultClient.dll" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.dll" KeyPath="yes" Checksum="yes"/>
+      </Component>
+      <Component Id="MultClient.runtimeconfig.json">
+        <File Id="MultClient.runtimeconfig.json" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.runtimeconfig.json" KeyPath="yes" Checksum="yes"/>
+      </Component>
+      <Component Id="MultClient.deps.json">
+        <File Id="MultClient.deps.json" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x86\MultClient.deps.json" KeyPath="yes" Checksum="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="MultClient" Title="MultClient" Level="1">
+      <ComponentRef Id="MultClient.exe" />
+      <ComponentRef Id="MultClient.dll" />
+      <ComponentRef Id="MultClient.runtimeconfig.json" />
+      <ComponentRef Id="MultClient.deps.json" />
+      <ComponentRef Id="ProductComponent"/>
+    </Feature>
+
+    <!-- Step 2: Add UI to your installer / Step 4: Trigger the custom action -->
+    <UI>
+      <UIRef Id="WixUI_Minimal" />
+    </UI>
+  </Product>
+</Wix>

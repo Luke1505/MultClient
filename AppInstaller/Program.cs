@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
+﻿using System.Diagnostics;
 
 namespace AppInstaller
 {
@@ -8,6 +6,14 @@ namespace AppInstaller
     {
         static async Task Main(string[] args)
         {
+            //start a new console window
+            ProcessStartInfo startInfo = new ProcessStartInfo();
+            startInfo.FileName = "cmd.exe";
+            startInfo.Arguments = "/c start cmd.exe";
+            startInfo.UseShellExecute = false;
+            Process.Start(startInfo);
+            
+
             //Check if the program was started with arguments
             if (args.Length == 0)
             {
@@ -48,7 +54,8 @@ namespace AppInstaller
             }
             else if (args[0].StartsWith("check"))
             {
-                //TODO: Check which programs are installed
+                var msg = new Message(null,null);
+                msg.Send();
             }
             else if (args[0].StartsWith("api"))
             {
