@@ -1,6 +1,0 @@
-G:\Coding\MultClient\MultClientInstaller\bin\Release\MultClientInstaller.msi
-G:\Coding\MultClient\MultClientInstaller\bin\Release\MultClientInstaller.wixpdb
-obj\Release\Product.wixobj
-obj\Release\MultClientInstaller.wixproj.BindContentsFileListnull.txt
-obj\Release\MultClientInstaller.wixproj.BindOutputsFileListnull.txt
-obj\Release\MultClientInstaller.wixproj.BindBuiltOutputsFileListnull.txt

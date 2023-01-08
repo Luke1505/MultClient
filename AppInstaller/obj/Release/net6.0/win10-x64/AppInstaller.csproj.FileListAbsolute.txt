@@ -1,7 +1,0 @@
-G:\Coding\MultClient\AppInstaller\obj\Release\net6.0\win10-x64\AppInstaller.csproj.AssemblyReference.cache
-G:\Coding\MultClient\AppInstaller\obj\Release\net6.0\win10-x64\AppInstaller.csproj.SuggestedBindingRedirects.cache
-G:\Coding\MultClient\AppInstaller\obj\Release\net6.0\win10-x64\MultClient.dll.config
-G:\Coding\MultClient\AppInstaller\obj\Release\net6.0\win10-x64\AppInstaller.GeneratedMSBuildEditorConfig.editorconfig
-G:\Coding\MultClient\AppInstaller\obj\Release\net6.0\win10-x64\AppInstaller.AssemblyInfoInputs.cache
-G:\Coding\MultClient\AppInstaller\obj\Release\net6.0\win10-x64\AppInstaller.AssemblyInfo.cs
-G:\Coding\MultClient\AppInstaller\obj\Release\net6.0\win10-x64\AppInstaller.csproj.CoreCompileInputs.cache
