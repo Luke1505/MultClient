@@ -12,7 +12,6 @@ namespace AppInstaller
             startInfo.Arguments = "/c start cmd.exe";
             startInfo.UseShellExecute = false;
             Process.Start(startInfo);
-            
 
             //Check if the program was started with arguments
             if (args.Length == 0)
