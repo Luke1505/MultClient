@@ -7,23 +7,18 @@ namespace AppInstaller
     {
         static async Task Main(string[] args)
         {
-            //start a new console window
-            ProcessStartInfo startInfo = new ProcessStartInfo();
-            startInfo.FileName = "cmd.exe";
-            startInfo.Arguments = "/c start cmd.exe";
-            startInfo.UseShellExecute = false;
-            Process.Start(startInfo);
+            string arg = args[0].Substring(7);
 
             //Check if the program was started with arguments
-            if (args.Length == 0)
+            if (arg.Length == 0)
             {
                 // No arguments were passed, so do nothing
                 Environment.Exit(0);
             }
-            else if (args[0].StartsWith("install"))
+            else if (arg.StartsWith("install"))
             {
                 // Get the installid from the argument
-                string installid = args[0].Substring(8);
+                string installid = arg.Substring(8);
                 // Convert the installid to an int
                 int installID = int.Parse(installid);
                 // Install the program
@@ -39,29 +34,29 @@ namespace AppInstaller
                     //Get the name of the program
                     string name = data[installID].Name;
                     //Show a Message
-                    new Message("installed", name);
+                    new Message("installed", name).Send();
                     //Close this program when the installation is done
                     Environment.Exit(0);
                 }
             }
-            else if (args[0].StartsWith("uninstall"))
+            else if (arg.StartsWith("uninstall"))
             {
                 //TODO: Uninstall the program
             }
-            else if (args[0].StartsWith("update"))
+            else if (arg.StartsWith("update"))
             {
                 //TODO: Update the program
             }
-            else if (args[0].StartsWith("check"))
+            else if (arg.StartsWith("check"))
             {
                 var msg = new Message(null,null);
                 msg.Send();
             }
-            else if (args[0].StartsWith("api"))
+            else if (arg.StartsWith("api"))
             {
                 Console.WriteLine(RequestHandler.SendRequestAsync("apps").Result);
             }
-            else if (args[0].StartsWith("multiinstall"))
+            else if (arg.StartsWith("multiinstall"))
             {
                 // Get the installid from the argument
                 string installids = args[0].Substring(13);
@@ -74,6 +69,10 @@ namespace AppInstaller
                 }
                 //Close this program when the installation is done
                 Environment.Exit(0);
+            }else
+            {
+                var msg = new Message(null, arg);
+                msg.Send();
             }
         }
     }

@@ -62,7 +62,8 @@ namespace AppInstaller
             }
             else
             {
-                Console.WriteLine("Failed to retrieve content");
+                var msg = new Message(null, null);
+                msg.Send();
                 return new Dictionary<int, (string Name, string Type, string Link)>();
             }
         }

@@ -49,7 +49,6 @@ namespace AppInstaller
             }
             else
             {
-                Console.WriteLine("Key not found");
                 return Task.CompletedTask;
             }
 

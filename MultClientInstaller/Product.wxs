@@ -31,7 +31,7 @@
             <RegistryValue Type="string" Value="MultClient.exe" />
           </RegistryKey>
           <RegistryKey Key="shell\open\command">
-            <RegistryValue Type="string" Value="&quot;C:\Program Files (x86)\MultClient\MultClient.exe&quot; &quot;%1&quot;" />
+            <RegistryValue Type="string" Value="&quot;C:\Program Files (x86)\MultClient\MultClient.exe&quot;&quot;%1&quot;" />
           </RegistryKey>
         </RegistryKey>
       </Component>
