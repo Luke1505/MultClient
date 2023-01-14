@@ -37,7 +37,7 @@ namespace AppInstaller
                         return Task.CompletedTask;
 
                     // Install an app from the Microsoft Store
-                    case "appx":
+                    case "mss":
                         InstallAppFromMicrosoftStore(download);
                         return Task.CompletedTask;
 
