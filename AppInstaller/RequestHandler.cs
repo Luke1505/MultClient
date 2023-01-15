@@ -5,7 +5,7 @@ namespace AppInstaller
     public class RequestHandler
     {
         public static async Task<
-            Dictionary<int, (string Name, string Type, string Link)>
+            Dictionary<string, (string Name, string Type, string Link)>
         > SendRequestAsync(string RequestType, string? RequestID = null)
         {
             // Create a new HttpClient object and set the base address
@@ -26,45 +26,39 @@ namespace AppInstaller
             }
             // Send a GET request to the URL and store the response
             HttpResponseMessage response = await client.GetAsync(getstring);
-            Console.WriteLine(response);
-            Console.WriteLine(response.IsSuccessStatusCode);
             // Check if the response was successful
             if (response.IsSuccessStatusCode)
             {
                 // Read the content of the response as a string
                 string content = await response.Content.ReadAsStringAsync();
-                Console.WriteLine(content);
                 JsonDocument doc = JsonDocument.Parse(content);
                 JsonElement root = doc.RootElement;
                 // Get the value of the "apps" element
-                JsonElement apps = root.GetProperty("apps");
-                Dictionary<int, (string Name, string Type, string Link)> dict =
-                    new Dictionary<int, (string Name, string Type, string Link)>();
+                JsonElement apps = root.GetProperty("data");
+                Dictionary<string, (string Name, string Type, string Link)> dict =
+                    new Dictionary<string, (string Name, string Type, string Link)>();
 
-                // Add the contents of the "apps" element back to the root element
-                foreach (JsonElement app in apps.EnumerateArray())
-                {
-                    // Get the value of the "id" element
-                    JsonElement id = app.GetProperty("id");
-                    // Get the value of the "name" element
-                    JsonElement name = app.GetProperty("name");
-                    // Get the value of the "type" element
-                    JsonElement type = app.GetProperty("type");
-                    // Get the value of the "download" element
-                    JsonElement download = app.GetProperty("download");
-                    //add the array to the dictionary
-                    dict.Add(
-                        int.Parse(id.ToString()),
+                 // Get the value of the "id" element
+                 JsonElement id = apps.GetProperty("id");
+                 // Get the value of the "name" element
+                 JsonElement name = apps.GetProperty("name");
+                 // Get the value of the "type" element
+                 JsonElement type = apps.GetProperty("type");
+                 // Get the value of the "download" element
+                 JsonElement download = apps.GetProperty("download");
+                 //add the array to the dictionary
+                 dict.Add(
+                     id.ToString(),
                         (name.ToString(), type.ToString(), download.ToString())
                     );
-                }
+               
                 return dict;
             }
             else
             {
                 var msg = new Message(null, null);
                 msg.Send();
-                return new Dictionary<int, (string Name, string Type, string Link)>();
+                return new Dictionary<string, (string Name, string Type, string Link)>();
             }
         }
     }

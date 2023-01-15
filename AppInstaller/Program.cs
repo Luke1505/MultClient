@@ -20,16 +20,17 @@ namespace AppInstaller
                 // Get the installid from the argument
                 string installid = arg.Substring(8);
                 // Convert the installid to an int
-                int installID = int.Parse(installid);
+                string installID = installid;
                 // Install the program
                 Task program = Installer.InstallProgram(installID);
                 // Wait for the program to finish installing
+                new Message("installing", installID).Send();
                 await program;
                 if (program.IsCompleted)
                 {
                     //Get the name of the program
-                    Dictionary<int, (string Name, string Type, string Link)> data = RequestHandler
-                        .SendRequestAsync("apps/id" + installID)
+                    Dictionary<string, (string Name, string Type, string Link)> data = RequestHandler
+                        .SendRequestAsync("apps/id" , installID)
                         .Result;
                     //Get the name of the program
                     string name = data[installID].Name;
@@ -61,9 +62,9 @@ namespace AppInstaller
                 // Get the installid from the argument
                 string installids = args[0].Substring(13);
                 // Convert ids to a list
-                List<int> installIDs = installids.Split(',').Select(int.Parse).ToList();
+                List<string> installIDs = installids.Split(',').ToList();
                 // Install the programs
-                foreach (int i in installIDs)
+                foreach (string i in installIDs)
                 {
                     await Installer.InstallProgram(i);
                 }

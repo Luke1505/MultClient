@@ -6,10 +6,10 @@ namespace AppInstaller
     {
         public Installer() { }
 
-        public static Task InstallProgram(int installID)
+        public static Task InstallProgram(string installID)
         {
-            Dictionary<int, (string name, string Type, string download)> programs = RequestHandler
-                .SendRequestAsync("apps/id" + installID)
+            Dictionary<string, (string name, string Type, string download)> programs = RequestHandler
+                .SendRequestAsync("apps/id" , installID)
                 .Result;
 
             // Check if the filepath and type are gettable
@@ -154,7 +154,7 @@ namespace AppInstaller
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = "winget",
-                Arguments = $"install -e --id {appId}",
+                Arguments = $"install -e --id {appId} -y",
                 CreateNoWindow = true,
                 UseShellExecute = false
             };
@@ -175,7 +175,7 @@ namespace AppInstaller
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = "winget",
-                Arguments = $"install " + id,
+                Arguments = $"install {id} -y",
                 CreateNoWindow = true,
                 UseShellExecute = false
             };

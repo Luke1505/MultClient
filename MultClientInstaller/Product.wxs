@@ -39,37 +39,37 @@
 
     <DirectoryRef Id="MultClient">
       <Component Id="MultClient.exe">
-        <File Id="MultClient.exe" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\MultClient.exe" KeyPath="yes" Checksum="yes"/>
+        <File Id="MultClient.exe" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\MultClient.exe" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="MultClient.dll">
-        <File Id="MultClient.dll" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\MultClient.dll" KeyPath="yes" Checksum="yes"/>
+        <File Id="MultClient.dll" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\MultClient.dll" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="MultClient.runtimeconfig.json">
-        <File Id="MultClient.runtimeconfig.json" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\MultClient.runtimeconfig.json" KeyPath="yes" Checksum="yes"/>
+        <File Id="MultClient.runtimeconfig.json" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\MultClient.runtimeconfig.json" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="MultClient.deps.json">
-        <File Id="MultClient.deps.json" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\MultClient.deps.json" KeyPath="yes" Checksum="yes"/>
+        <File Id="MultClient.deps.json" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\MultClient.deps.json" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="Microsoft.Toolkit.Uwp.Notifications.dll">
-        <File Id="Microsoft.Toolkit.Uwp.Notifications.dll" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\Microsoft.Toolkit.Uwp.Notifications.dll" KeyPath="yes" Checksum="yes"/>
+        <File Id="Microsoft.Toolkit.Uwp.Notifications.dll" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\Microsoft.Toolkit.Uwp.Notifications.dll" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="Microsoft.Win32.SystemEvents.dll">
-        <File Id="Microsoft.Win32.SystemEvents.dll" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\Microsoft.Win32.SystemEvents.dll" KeyPath="yes" Checksum="yes"/>
+        <File Id="Microsoft.Win32.SystemEvents.dll" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\Microsoft.Win32.SystemEvents.dll" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="Microsoft.Windows.SDK.NET.dll">
-        <File Id="Microsoft.Windows.SDK.NET.dll" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\Microsoft.Windows.SDK.NET.dll" KeyPath="yes" Checksum="yes"/>
+        <File Id="Microsoft.Windows.SDK.NET.dll" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\Microsoft.Windows.SDK.NET.dll" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="MultClient.dll.config">
-        <File Id="MultClient.dll.config" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\MultClient.dll.config" KeyPath="yes" Checksum="yes"/>
+        <File Id="MultClient.dll.config" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\MultClient.dll.config" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="MultClient.pdb">
-        <File Id="MultClient.pdb" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\MultClient.pdb" KeyPath="yes" Checksum="yes"/>
+        <File Id="MultClient.pdb" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\MultClient.pdb" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="System.Drawing.Common.dll">
-        <File Id="System.Drawing.Common.dll" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\System.Drawing.Common.dll" KeyPath="yes" Checksum="yes"/>
+        <File Id="System.Drawing.Common.dll" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\System.Drawing.Common.dll" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="WinRT.Runtime.dll">
-        <File Id="WinRT.Runtime.dll" Source="..\AppInstaller\bin\Release\net7.0-windows10.0.17763.0\win-x64\WinRT.Runtime.dll" KeyPath="yes" Checksum="yes"/>
+        <File Id="WinRT.Runtime.dll" Source="..\AppInstaller\bin\Release\net7.0.0-windows10.0.17763.0\win-x64\WinRT.Runtime.dll" KeyPath="yes" Checksum="yes"/>
       </Component>
       <Component Id="dotnet.exe">
         <File Id="dotnet.exe" Source="..\AppInstaller\dotnet.exe" KeyPath="yes" Checksum="yes"/>
