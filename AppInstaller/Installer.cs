@@ -154,7 +154,7 @@ namespace AppInstaller
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = "winget",
-                Arguments = $"install -e --id {appId} -y",
+                Arguments = $"install -e --id {appId} --accept-package-agreements --accept-source-agreements",
                 CreateNoWindow = true,
                 UseShellExecute = false
             };
@@ -175,7 +175,7 @@ namespace AppInstaller
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = "winget",
-                Arguments = $"install {id} -y",
+                Arguments = $"install {id} --accept-package-agreements --accept-source-agreements",
                 CreateNoWindow = true,
                 UseShellExecute = false
             };
