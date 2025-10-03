@@ -38,13 +38,17 @@ jobs:
         run: npm ci
 
       - name: Bump version
-        if: github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
-          npm version ${{ github.event.inputs.version_bump }} -m "chore: bump version to %s"
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            npm version ${{ github.event.inputs.version_bump }} -m "chore: bump version to %s"
+          else
+            npm version patch -m "chore: bump version to %s"
+          fi
           git push
           git push --tags
+        shell: bash
 
       - name: Get version
         id: version
