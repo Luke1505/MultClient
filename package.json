@@ -57,8 +57,9 @@
       "runAfterFinish": false,
       "perMachine": false,
       "allowElevation": true,
-      "include": "installer.nsh",
-      "artifactName": "Mult Client Setup.${ext}"
+      "include": "build/installer.nsh",
+      "artifactName": "Mult Client Setup.${ext}",
+      "warningsAsErrors": false
     },
     "linux": {
       "target": [

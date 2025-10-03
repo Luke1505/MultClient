@@ -60,6 +60,10 @@ class Config {
     return { ...DEFAULT_CONFIG };
   }
 
+  isFirstRun() {
+    return !fs.existsSync(this.configPath);
+  }
+
   save() {
     try {
       const dir = path.dirname(this.configPath);
