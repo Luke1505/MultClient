@@ -1,0 +1,24 @@
+{
+  "$schema": "https://megaluke.de/portfolio.schema.json",
+  "title": "MultClient",
+  "tagline": "Silent Windows app installer with custom mult:// protocol handler and tray UI.",
+  "description": "Background Windows utility supporting one-click batch installs via mult:// links across Winget, MSI, EXE, and Microsoft Store with parallel queues and auto-updates.",
+  "category": "tools",
+  "visibility": "public",
+  "interactiveStage": false,
+  "priority": 82,
+  "tags": [
+    "Windows",
+    "JavaScript",
+    "System Tray"
+  ],
+  "highlights": [
+    "Registers custom mult://install and mult://multiinstall protocol handlers",
+    "Unifies Winget, MSI, EXE, and Store installs in one queue"
+  ],
+  "preview": {
+    "type": "widget",
+    "widgetId": "multclient",
+    "label": "Try mult:// Simulator"
+  }
+}
