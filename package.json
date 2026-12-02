@@ -1,6 +1,6 @@
 {
   "name": "mult-client",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Mult Client - A cross-platform app installer with system tray support",
   "main": "src/main.js",
   "scripts": {
